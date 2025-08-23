@@ -170,36 +170,48 @@ const page = () => {
               ></Image>
             </div>
 
-            <Image
-              src={"/images/solution3.png"}
-              alt="3"
-              width={175}
-              height={160}
-            ></Image>
+            <div className="relative w-full h-auto">
+              <Image
+                src={"/images/solution3.png"}
+                alt="3"
+                width={300}
+                height={200}
+                className="rounded-lg w-full h-auto"
+              />
+            </div>
           </div>
           <div className="flex gap-2">
-            <Image
-              src={"/images/solution5.png"}
-              alt="5"
-              width={338}
-              height={185}
-            ></Image>
+            <div className="relative w-full h-auto">
+              <Image
+                src={"/images/solution5.png"}
+                alt="5"
+                width={338}
+                height={185}
+                className="rounded-lg w-full h-auto"
+              />
+            </div>
             <div>
-              <Image
-                src={"/images/solution4.png"}
-                alt="4"
-                width={282}
-                height={157}
-              ></Image>
-              <Image
-                src={"/images/solution6.png"}
-                alt="6"
-                width={394}
-                height={227}
-             ></Image>
-             </div>
+              <div className="relative w-full h-auto">
+                <Image
+                  src={"/images/solution4.png"}
+                  alt="4"
+                  width={282}
+                  height={157}
+                  className="rounded-lg w-full h-auto"
+                />
+              </div>
+              <div className="relative w-full h-auto">
+                <Image
+                  src={"/images/solution6.png"}
+                  alt="6"
+                  width={394}
+                  height={227}
+                  className="rounded-lg w-full h-auto"
+                />
+              </div>
+            </div>
           </div>
-         </div>
+        </div>
       </div>
       <div className="bg-[#DEF1FF]">
         <p className="text-3xl font-mono text-center mb-20">Our Services</p>
@@ -213,7 +225,9 @@ const page = () => {
               }}
               key={index}
             >
-              <Image src={item.image} alt={item.name} width={50} height={50}  className="mb-2 bg-gray-800"></Image>
+              <div className="relative w-full h-auto">
+                <Image src={item.image} alt={item.name} width={50} height={50} className="rounded-lg w-full h-auto mb-2 bg-gray-800"/>
+              </div>
               <p className="text-black mb-2">{item.name}</p>
               <p className="font-[FK Grotesk Neue Trial] text-gray-600 text-sm mb-6">
                 {item.description}
@@ -224,12 +238,15 @@ const page = () => {
       </div>
       <div className="bg-[#473AE0] p-16 flex justify-center items-center gap-16">
         <div>
-          <Image
-            src={"/images/startups-unscreen.gif"}
-            alt="ready to grow"
-            width={500}
-            height={250}
-          ></Image>
+          <div className="relative w-full h-auto">
+            <Image
+              src={"/images/startups-unscreen.gif"}
+              alt="ready to grow"
+              width={500}
+              height={250}
+              className="rounded-2xl w-full h-auto"
+            />
+          </div>
         </div>
         <div>
           <h1 className="text-[#FFFFFF] font-[FK Grotesk Neue Trial] text-4xl font-bold mb-2">
@@ -264,23 +281,29 @@ const page = () => {
             </Link>
         </div>
         <div>
-          <Image
-            src={"/images/small-business-unscreen.gif"}
-            alt="ready to grow"
-            width={500}
-            height={200}
-          ></Image>
+          <div className="relative w-full h-auto">
+            <Image
+              src={"/images/small-business-unscreen.gif"}
+              alt="ready to grow"
+              width={500}
+              height={200}
+              className="rounded-2xl w-full h-auto"
+            />
+          </div>
         </div>
       </div>
       <div className="bg-[#473AE0] p-16 flex justify-center items-center gap-16 pb-16">
         <div>
           <div>
-            <Image
-              src={"/images/global-team-unscreen.gif"}
-              alt="ready to grow"
-              width={500}
-              height={200}
-            ></Image>
+            <div className="relative w-full h-auto">
+              <Image
+                src={"/images/global-team-unscreen.gif"}
+                alt="ready to grow"
+                width={500}
+                height={200}
+                className="rounded-2xl w-full h-auto"
+              />
+            </div>
           </div>
         </div>
         <div>
@@ -298,25 +321,30 @@ const page = () => {
             </Link>
         </div>
       </div>
-      {/* <div className="bg-[#473AE0]">
-        <p className="text-3xl font-mono text-center mb-16">Success Stories</p>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 px-20">
-          {SuccessStories.map((item, index) => (
-            <div
-              className="bg-white p-4 mb-16 rounded-lg transition-all duration-500 ease-out hover:shadow-xl hover:-translate-y-2 hover:shadow-x1-white opacity-0.5 hover:animate-fade-in"
-              key={index}
-            >
-              <p className="font-bold font-[FK Grotesk Neue Trial] text-[#000000] text-lg mb-2">
-                {item.title}
-              </p>
-              <p className="font-[FK Grotesk Neue Trial] text-[#838383] text-sm mb-2">
-                {item.description}
-              </p>
-              <button className="text-[#473AE0]">Read more</button>
-            </div>
-          ))}
+      <div className="bg-[#473AE0] p-16 flex justify-center items-center gap-16">
+        <div>
+          <div className="relative w-full h-auto">
+            <Image
+              src={"/images/grow.png"}
+              alt="ready to grow"
+              width={500}
+              height={250}
+              className="rounded-2xl w-full h-auto"
+            />
+          </div>
         </div>
-      </div> */}
+        <div>
+          <h1 className="text-[#FFFFFF] font-[FK Grotesk Neue Trial] text-lg font-bold mb-2">
+            READY TO GROW?
+          </h1>
+          <p className="text-[#FFFFFF] font-[FK Grotesk Neue Trial] mb-8">
+            Let's connect you with a globally experienced professionals
+          </p>
+          <Link href="/Get-Started" className='' style={{ marginRight: '10px' }}>
+              <AnimatedButton >Get Your Free Estimate Now</AnimatedButton>
+            </Link>
+        </div>
+      </div>
       <div className="bg-[#DEF1FF] pt-16">
         <p className="text-3xl font-mono text-center mb-20">
           Why Choose Carolinas for your Business?
@@ -344,27 +372,6 @@ const page = () => {
               <AnimatedButton >Get Your Free Estimate Now</AnimatedButton>
             </Link>
           
-        </div>
-      </div>
-      <div className="bg-[#473AE0] p-16 flex justify-center items-center gap-16">
-        <div>
-          <Image
-            src={"/images/grow.png"}
-            alt="ready to grow"
-            width={500}
-            height={250}
-          ></Image>
-        </div>
-        <div>
-          <h1 className="text-[#FFFFFF] font-[FK Grotesk Neue Trial] text-lg font-bold mb-2">
-            READY TO GROW?
-          </h1>
-          <p className="text-[#FFFFFF] font-[FK Grotesk Neue Trial] mb-8">
-            Let's connect you with a globally experienced professionals
-          </p>
-          <Link href="/Get-Started" className='' style={{ marginRight: '10px' }}>
-              <AnimatedButton >Get Your Free Estimate Now</AnimatedButton>
-            </Link>
         </div>
       </div>
       {/* <div className="max-w-6xl mx-auto mt-20 p-6 pb-16">

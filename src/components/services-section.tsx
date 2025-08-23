@@ -53,9 +53,9 @@ interface ServiceCardProps {
   isHighlighted?: boolean
 }
 
-function ServiceCard({ title, description, imageSrc, services, isHighlighted, path = false }: ServiceCardProps) {
+function ServiceCard({ title, description, imageSrc, services, isHighlighted, path = '#' }: ServiceCardProps) {
   return (
-    <Link href={path} className=' cursor-pointer md:mb-0 mb-4' >
+    <Link href={path || '#'} className='cursor-pointer md:mb-0 mb-4'>
     <motion.div
       initial={{ opacity: 0, y: 20, scale: isHighlighted ? 0.95 : 1 }}
       whileInView={{

@@ -128,12 +128,12 @@ const PhaseProcesses = () => {
             }}
           >
             <h2 className="text-2xl font-bold text-gray-800 mb-4">{phase.title}</h2>
-            <p className="text-gray-600 md:text-lg text-base mb-6">
-              <b>Objective:</b> {phase.objective}
-              <p>
+            <div className="text-gray-600 md:text-lg text-base mb-6">
+              <p><b>Objective:</b> {phase.objective}</p>
+              <div>
                 <b>Activities:</b> {phase.activities}
-              </p>
-            </p>
+              </div>
+            </div>
           </div>
         ))}
       </div>
