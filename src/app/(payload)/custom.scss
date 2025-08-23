@@ -1,0 +1,12 @@
+/* Hide the Payload name from the login screen */
+.login__brand {
+    display: none;
+}
+
+/* Add a custom title */
+.custom-login-title {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+}
