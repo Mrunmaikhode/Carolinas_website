@@ -16,10 +16,24 @@ export interface Config {
     metadata: Metadatum;
     addblog: Addblog;
     homepage: Homepage;
+    servicesection: Servicesection;
+    scrollingcard: Scrollingcard;
     globalteampage: Globalteampage;
     smallbusinesspage: Smallbusinesspage;
     startupspage: Startupspage;
     aboutpage: Aboutpage;
+    casestudy: Casestudy;
+    businessstartup: Businessstartup;
+    solutions: Solution;
+    startups: Startup;
+    smallbusiness: Smallbusiness;
+    globalteam: Globalteam;
+    startupsubpages: Startupsubpage;
+    smallbusinessessubpages: Smallbusinessessubpage;
+    globalteamsubpages: Globalteamsubpage;
+    pricing: Pricing;
+    faq: Faq;
+    footer: Footer;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -31,10 +45,24 @@ export interface Config {
     metadata: MetadataSelect<false> | MetadataSelect<true>;
     addblog: AddblogSelect<false> | AddblogSelect<true>;
     homepage: HomepageSelect<false> | HomepageSelect<true>;
+    servicesection: ServicesectionSelect<false> | ServicesectionSelect<true>;
+    scrollingcard: ScrollingcardSelect<false> | ScrollingcardSelect<true>;
     globalteampage: GlobalteampageSelect<false> | GlobalteampageSelect<true>;
     smallbusinesspage: SmallbusinesspageSelect<false> | SmallbusinesspageSelect<true>;
     startupspage: StartupspageSelect<false> | StartupspageSelect<true>;
     aboutpage: AboutpageSelect<false> | AboutpageSelect<true>;
+    casestudy: CasestudySelect<false> | CasestudySelect<true>;
+    businessstartup: BusinessstartupSelect<false> | BusinessstartupSelect<true>;
+    solutions: SolutionsSelect<false> | SolutionsSelect<true>;
+    startups: StartupsSelect<false> | StartupsSelect<true>;
+    smallbusiness: SmallbusinessSelect<false> | SmallbusinessSelect<true>;
+    globalteam: GlobalteamSelect<false> | GlobalteamSelect<true>;
+    startupsubpages: StartupsubpagesSelect<false> | StartupsubpagesSelect<true>;
+    smallbusinessessubpages: SmallbusinessessubpagesSelect<false> | SmallbusinessessubpagesSelect<true>;
+    globalteamsubpages: GlobalteamsubpagesSelect<false> | GlobalteamsubpagesSelect<true>;
+    pricing: PricingSelect<false> | PricingSelect<true>;
+    faq: FaqSelect<false> | FaqSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -140,19 +168,75 @@ export interface Metadatum {
 export interface Addblog {
   id: string;
   /**
-   * Title.
+   * Meta Title.
    */
+  metatitle: string;
+  /**
+   * Meta Keywords
+   */
+  meta_keywords?: string | null;
+  /**
+   * Meta Description
+   */
+  meta_description: string;
   title: string;
   /**
    * Sub Title.
    */
   sub_title?: string | null;
-  /**
-   * Description for SEO and social media sharing.
-   */
   description: string;
+  /**
+   * Add  section on blog page.
+   */
+  section?:
+    | {
+        image?: (string | null) | Media;
+        title: string;
+        /**
+         * Sub Title.
+         */
+        sub_title?: string | null;
+        description?: string | null;
+        /**
+         * Add sub section on blog page.
+         */
+        sub_section?:
+          | {
+              image?: (string | null) | Media;
+              /**
+               * Sub Title.
+               */
+              sub_title?: string | null;
+              description?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * If checked, this post is not published.
+   */
+  draft?: boolean | null;
+  /**
+   * Author Name.
+   */
+  name?: string | null;
+  /**
+   * Author Bio.
+   */
+  bio?: string | null;
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -176,8 +260,107 @@ export interface Homepage {
    * Description for about
    */
   description_two: string;
+  /**
+   * Partner Advice Title On Home Page
+   */
+  partner_advice_title: string;
+  /**
+   * Partner Advice Description On Home Page
+   */
+  partner_advice_description: string;
+  /**
+   * Tagline On Home Page
+   */
+  tagline: string;
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "servicesection".
+ */
+export interface Servicesection {
+  id: string;
+  /**
+   * Title for Service.
+   */
+  title: string;
+  /**
+   * Description for Service.
+   */
+  description: string;
+  /**
+   * Service Services.
+   */
+  services?:
+    | {
+        services: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "scrollingcard".
+ */
+export interface Scrollingcard {
+  id: string;
+  /**
+   * Title
+   */
+  title: string;
+  /**
+   * Description
+   */
+  description: string;
+  /**
+   * Points
+   */
+  points?:
+    | {
+        point: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * CTA Text
+   */
+  ctatext?: string | null;
+  /**
+   * CTA Link
+   */
+  ctalink?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -189,8 +372,25 @@ export interface Globalteampage {
    * Description for SEO and social media sharing.
    */
   description: string;
+  /**
+   * Title for GlobalTeam Section.
+   */
+  sectiontitle: string;
+  /**
+   * Description for GlobalTeam section.
+   */
+  sectiondescription: string;
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -202,8 +402,25 @@ export interface Smallbusinesspage {
    * Description for SEO and social media sharing.
    */
   description: string;
+  /**
+   * Title for Small Business Section.
+   */
+  sectiontitle: string;
+  /**
+   * Description for Small Business section.
+   */
+  sectiondescription: string;
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -215,8 +432,25 @@ export interface Startupspage {
    * Description for SEO and social media sharing.
    */
   description: string;
+  /**
+   * Title for Startups Section.
+   */
+  sectiontitle: string;
+  /**
+   * Description for Startups section.
+   */
+  sectiondescription: string;
   updatedAt: string;
   createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -232,6 +466,559 @@ export interface Aboutpage {
    * Description for SEO and social media sharing.
    */
   description_two: string;
+  /**
+   * Title of Core Value One
+   */
+  CoreValueOne: string;
+  /**
+   * Description of Core Value One
+   */
+  CoreValueDescriptionOne: string;
+  /**
+   * Title of Core Value Two
+   */
+  CoreValueTwo: string;
+  /**
+   * Description of Core Value Two
+   */
+  CoreValueDescriptionTwo: string;
+  /**
+   * Title of Core Value Three
+   */
+  CoreValueThree: string;
+  /**
+   * Description of Core Value Three
+   */
+  CoreValueDescriptionThree: string;
+  /**
+   * Phase Processes.
+   */
+  PhaseProcesses?:
+    | {
+        title?: string | null;
+        objective?: string | null;
+        activities?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * CTA Title.
+   */
+  ctatitle: string;
+  /**
+   * CTA Description.
+   */
+  ctadescription: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "casestudy".
+ */
+export interface Casestudy {
+  id: string;
+  /**
+   * CaseStudy Page Title.
+   */
+  title: string;
+  /**
+   * CaseStudy Page Description.
+   */
+  description: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "businessstartup".
+ */
+export interface Businessstartup {
+  id: string;
+  /**
+   * BusinessStartup Page Title.
+   */
+  title: string;
+  /**
+   * BusinessStartup Page Description.
+   */
+  description: string;
+  /**
+   * services
+   */
+  services?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * CTA Title.
+   */
+  ctatitle: string;
+  /**
+   * CTA Description.
+   */
+  ctadescription: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solutions".
+ */
+export interface Solution {
+  id: string;
+  /**
+   * Solution Sub-Page Title.
+   */
+  title: string;
+  /**
+   * Solution Sub-Page Description.
+   */
+  description: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "startups".
+ */
+export interface Startup {
+  id: string;
+  /**
+   * Title for Startup.
+   */
+  title: string;
+  /**
+   * path for Startup.
+   */
+  path?: string | null;
+  /**
+   * Description for Startup.
+   */
+  description: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "smallbusiness".
+ */
+export interface Smallbusiness {
+  id: string;
+  /**
+   * Title for SmallBusiness.
+   */
+  title: string;
+  /**
+   * Path for SmallBusiness.
+   */
+  path?: string | null;
+  /**
+   * Description for SmallBusiness.
+   */
+  description: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "globalteam".
+ */
+export interface Globalteam {
+  id: string;
+  /**
+   * Title for GlobalTeam.
+   */
+  title: string;
+  /**
+   * Path for GlobalTeam page.
+   */
+  path: string;
+  /**
+   * Description for GlobalTeam.
+   */
+  description: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "startupsubpages".
+ */
+export interface Startupsubpage {
+  id: string;
+  /**
+   * Title for Startup Subpages one.
+   */
+  titleone: string;
+  /**
+   * Startup Subpages Cards.
+   */
+  StartupSubpagesCard?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        image?: (string | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Title for Startup Subpages two.
+   */
+  titletwo: string;
+  /**
+   * Description for Startup Subpages.
+   */
+  description: string;
+  /**
+   * Why With Carolinas Dev.
+   */
+  why?:
+    | {
+        why: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Startup Subpages CTA Title.
+   */
+  ctatitle: string;
+  /**
+   * Startup Subpages CTA Description.
+   */
+  ctadescription: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "smallbusinessessubpages".
+ */
+export interface Smallbusinessessubpage {
+  id: string;
+  /**
+   * Title for Small Businesses Subpages one.
+   */
+  titleone: string;
+  /**
+   * Description one for Small Businesses Subpages.
+   */
+  descriptionone: string;
+  /**
+   * Description  Two for Small Businesses Subpages.
+   */
+  descriptiontwo: string;
+  /**
+   * Title for Small Businesses Subpages two.
+   */
+  titletwo: string;
+  /**
+   * Small Businesses Subpages Cards.
+   */
+  SmallBusinessesSubpages?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Small Businesses Subpages CTA Title.
+   */
+  ctatitle: string;
+  /**
+   * Small Businesses Subpages CTA Description.
+   */
+  ctadescription: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "globalteamsubpages".
+ */
+export interface Globalteamsubpage {
+  id: string;
+  /**
+   * Title for Global Team Subpages one.
+   */
+  titleone: string;
+  /**
+   * Description one for Global Team Subpages.
+   */
+  descriptionone: string;
+  /**
+   * Description  Two for Global Team Subpages.
+   */
+  descriptiontwo: string;
+  /**
+   * KEY CAPABILITIES.
+   */
+  keycapabilities?:
+    | {
+        KEYCAPABILITIES?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Title for Global Team Subpages two
+   */
+  titletwo: string;
+  /**
+   * Title for Global Team  experts Subpages one
+   */
+  experts: {
+    /**
+     * Title for Global Team  experts section
+     */
+    expertstitle: string;
+    /**
+     * Global Team Subpages Description experts section.
+     */
+    expertsdescription: string;
+    image?: (string | null) | Media;
+    id?: string | null;
+  }[];
+  /**
+   * Global Team Subpages CTA Title.
+   */
+  ctatitle: string;
+  /**
+   * Global Team Subpages CTA Description.
+   */
+  ctadescription: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing".
+ */
+export interface Pricing {
+  id: string;
+  /**
+   * Pricing title.
+   */
+  title: string;
+  /**
+   * Procing Description.
+   */
+  description: string;
+  /**
+   * Title of Pricing Process One
+   */
+  PricingProcessOne: string;
+  /**
+   * Description of Pricing Process One
+   */
+  PricingProcessDescriptionOne: string;
+  /**
+   * Title of Pricing Process Two
+   */
+  PricingProcessTwo: string;
+  /**
+   * Description of Pricing Process Two
+   */
+  PricingProcessDescriptionTwo: string;
+  /**
+   * Title of Pricing Process Three
+   */
+  PricingProcessThree: string;
+  /**
+   * Description of Pricing Process Three
+   */
+  PricingProcessDescriptionThree: string;
+  /**
+   * Title of project Include one
+   */
+  projectIncludeOne: string;
+  /**
+   * Description of project Include One
+   */
+  projectIncludeDescriptionOne: string;
+  /**
+   * Title of project Include two
+   */
+  projectIncludeTwo: string;
+  /**
+   * Description of project Include two
+   */
+  projectIncludeDescriptionTwo: string;
+  /**
+   * CTA Title.
+   */
+  ctatitle: string;
+  /**
+   * CTA Description.
+   */
+  ctadescription: string;
+  /**
+   * CTA Title two.
+   */
+  ctatitletwo: string;
+  /**
+   *  CTA Description two.
+   */
+  ctadescriptiontwo: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq".
+ */
+export interface Faq {
+  id: string;
+  /**
+   * Title For FAQ page
+   */
+  title: string;
+  /**
+   * Description For FAQ page.
+   */
+  description: string;
+  /**
+   * FAQ.
+   */
+  faq?:
+    | {
+        category?: string | null;
+        question?: string | null;
+        icon?: string | null;
+        answer?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * FAQ features.
+   */
+  faqfeatures?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        icon?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * CTA Title.
+   */
+  ctatitle: string;
+  /**
+   * CTA Description.
+   */
+  ctadescription: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: string;
+  title: string;
+  descriptionOne: string;
+  descriptionTwo: string;
+  /**
+   * Startups.
+   */
+  startups?:
+    | {
+        startups: string;
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Small Bussiness.
+   */
+  smallBussiness?:
+    | {
+        smallBussiness: string;
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Global Team.
+   */
+  globalTeam?:
+    | {
+        globalTeam: string;
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Resources.
+   */
+  resources?:
+    | {
+        resources: string;
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * About.
+   */
+  about?:
+    | {
+        about: string;
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Get In TOuch.
+   */
+  getInTOuch?:
+    | {
+        getInTOuch: string;
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -263,6 +1050,14 @@ export interface PayloadLockedDocument {
         value: string | Homepage;
       } | null)
     | ({
+        relationTo: 'servicesection';
+        value: string | Servicesection;
+      } | null)
+    | ({
+        relationTo: 'scrollingcard';
+        value: string | Scrollingcard;
+      } | null)
+    | ({
         relationTo: 'globalteampage';
         value: string | Globalteampage;
       } | null)
@@ -277,6 +1072,54 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'aboutpage';
         value: string | Aboutpage;
+      } | null)
+    | ({
+        relationTo: 'casestudy';
+        value: string | Casestudy;
+      } | null)
+    | ({
+        relationTo: 'businessstartup';
+        value: string | Businessstartup;
+      } | null)
+    | ({
+        relationTo: 'solutions';
+        value: string | Solution;
+      } | null)
+    | ({
+        relationTo: 'startups';
+        value: string | Startup;
+      } | null)
+    | ({
+        relationTo: 'smallbusiness';
+        value: string | Smallbusiness;
+      } | null)
+    | ({
+        relationTo: 'globalteam';
+        value: string | Globalteam;
+      } | null)
+    | ({
+        relationTo: 'startupsubpages';
+        value: string | Startupsubpage;
+      } | null)
+    | ({
+        relationTo: 'smallbusinessessubpages';
+        value: string | Smallbusinessessubpage;
+      } | null)
+    | ({
+        relationTo: 'globalteamsubpages';
+        value: string | Globalteamsubpage;
+      } | null)
+    | ({
+        relationTo: 'pricing';
+        value: string | Pricing;
+      } | null)
+    | ({
+        relationTo: 'faq';
+        value: string | Faq;
+      } | null)
+    | ({
+        relationTo: 'footer';
+        value: string | Footer;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -374,11 +1217,43 @@ export interface MetadataSelect<T extends boolean = true> {
  * via the `definition` "addblog_select".
  */
 export interface AddblogSelect<T extends boolean = true> {
+  metatitle?: T;
+  meta_keywords?: T;
+  meta_description?: T;
   title?: T;
   sub_title?: T;
   description?: T;
+  section?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        sub_title?: T;
+        description?: T;
+        sub_section?:
+          | T
+          | {
+              image?: T;
+              sub_title?: T;
+              description?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  draft?: T;
+  name?: T;
+  bio?: T;
   updatedAt?: T;
   createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -389,8 +1264,72 @@ export interface HomepageSelect<T extends boolean = true> {
   sub_title?: T;
   description_one?: T;
   description_two?: T;
+  partner_advice_title?: T;
+  partner_advice_description?: T;
+  tagline?: T;
   updatedAt?: T;
   createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "servicesection_select".
+ */
+export interface ServicesectionSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  services?:
+    | T
+    | {
+        services?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "scrollingcard_select".
+ */
+export interface ScrollingcardSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  points?:
+    | T
+    | {
+        point?: T;
+        id?: T;
+      };
+  ctatext?: T;
+  ctalink?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -398,8 +1337,19 @@ export interface HomepageSelect<T extends boolean = true> {
  */
 export interface GlobalteampageSelect<T extends boolean = true> {
   description?: T;
+  sectiontitle?: T;
+  sectiondescription?: T;
   updatedAt?: T;
   createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -407,8 +1357,19 @@ export interface GlobalteampageSelect<T extends boolean = true> {
  */
 export interface SmallbusinesspageSelect<T extends boolean = true> {
   description?: T;
+  sectiontitle?: T;
+  sectiondescription?: T;
   updatedAt?: T;
   createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -416,8 +1377,19 @@ export interface SmallbusinesspageSelect<T extends boolean = true> {
  */
 export interface StartupspageSelect<T extends boolean = true> {
   description?: T;
+  sectiontitle?: T;
+  sectiondescription?: T;
   updatedAt?: T;
   createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -426,6 +1398,312 @@ export interface StartupspageSelect<T extends boolean = true> {
 export interface AboutpageSelect<T extends boolean = true> {
   description_one?: T;
   description_two?: T;
+  CoreValueOne?: T;
+  CoreValueDescriptionOne?: T;
+  CoreValueTwo?: T;
+  CoreValueDescriptionTwo?: T;
+  CoreValueThree?: T;
+  CoreValueDescriptionThree?: T;
+  PhaseProcesses?:
+    | T
+    | {
+        title?: T;
+        objective?: T;
+        activities?: T;
+        id?: T;
+      };
+  ctatitle?: T;
+  ctadescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "casestudy_select".
+ */
+export interface CasestudySelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "businessstartup_select".
+ */
+export interface BusinessstartupSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  services?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  ctatitle?: T;
+  ctadescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "solutions_select".
+ */
+export interface SolutionsSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "startups_select".
+ */
+export interface StartupsSelect<T extends boolean = true> {
+  title?: T;
+  path?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "smallbusiness_select".
+ */
+export interface SmallbusinessSelect<T extends boolean = true> {
+  title?: T;
+  path?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "globalteam_select".
+ */
+export interface GlobalteamSelect<T extends boolean = true> {
+  title?: T;
+  path?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "startupsubpages_select".
+ */
+export interface StartupsubpagesSelect<T extends boolean = true> {
+  titleone?: T;
+  StartupSubpagesCard?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        id?: T;
+      };
+  titletwo?: T;
+  description?: T;
+  why?:
+    | T
+    | {
+        why?: T;
+        id?: T;
+      };
+  ctatitle?: T;
+  ctadescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "smallbusinessessubpages_select".
+ */
+export interface SmallbusinessessubpagesSelect<T extends boolean = true> {
+  titleone?: T;
+  descriptionone?: T;
+  descriptiontwo?: T;
+  titletwo?: T;
+  SmallBusinessesSubpages?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  ctatitle?: T;
+  ctadescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "globalteamsubpages_select".
+ */
+export interface GlobalteamsubpagesSelect<T extends boolean = true> {
+  titleone?: T;
+  descriptionone?: T;
+  descriptiontwo?: T;
+  keycapabilities?:
+    | T
+    | {
+        KEYCAPABILITIES?: T;
+        id?: T;
+      };
+  titletwo?: T;
+  experts?:
+    | T
+    | {
+        expertstitle?: T;
+        expertsdescription?: T;
+        image?: T;
+        id?: T;
+      };
+  ctatitle?: T;
+  ctadescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing_select".
+ */
+export interface PricingSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  PricingProcessOne?: T;
+  PricingProcessDescriptionOne?: T;
+  PricingProcessTwo?: T;
+  PricingProcessDescriptionTwo?: T;
+  PricingProcessThree?: T;
+  PricingProcessDescriptionThree?: T;
+  projectIncludeOne?: T;
+  projectIncludeDescriptionOne?: T;
+  projectIncludeTwo?: T;
+  projectIncludeDescriptionTwo?: T;
+  ctatitle?: T;
+  ctadescription?: T;
+  ctatitletwo?: T;
+  ctadescriptiontwo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faq_select".
+ */
+export interface FaqSelect<T extends boolean = true> {
+  title?: T;
+  description?: T;
+  faq?:
+    | T
+    | {
+        category?: T;
+        question?: T;
+        icon?: T;
+        answer?: T;
+        id?: T;
+      };
+  faqfeatures?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        icon?: T;
+        id?: T;
+      };
+  ctatitle?: T;
+  ctadescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  title?: T;
+  descriptionOne?: T;
+  descriptionTwo?: T;
+  startups?:
+    | T
+    | {
+        startups?: T;
+        link?: T;
+        id?: T;
+      };
+  smallBussiness?:
+    | T
+    | {
+        smallBussiness?: T;
+        link?: T;
+        id?: T;
+      };
+  globalTeam?:
+    | T
+    | {
+        globalTeam?: T;
+        link?: T;
+        id?: T;
+      };
+  resources?:
+    | T
+    | {
+        resources?: T;
+        link?: T;
+        id?: T;
+      };
+  about?:
+    | T
+    | {
+        about?: T;
+        link?: T;
+        id?: T;
+      };
+  getInTOuch?:
+    | T
+    | {
+        getInTOuch?: T;
+        link?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }
