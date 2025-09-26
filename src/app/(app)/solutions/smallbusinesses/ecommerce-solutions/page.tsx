@@ -337,7 +337,7 @@ const WebDevelopment = () => {
         <p className="mb-8 text-lg">
         {data.ctadescription}
         </p>
-        <Link href="/Get-Started " className='' style={{ marginRight: '10px' }}>
+        <Link href="/Get-Started" className='' style={{ marginRight: '10px' }}>
                     <AnimatedButton >Start Your Journey</AnimatedButton>
                 </Link>
       </div>
