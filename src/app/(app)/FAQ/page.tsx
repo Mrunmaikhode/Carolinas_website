@@ -265,6 +265,7 @@ const AllComponents = () => {
           <h2 className="text-4xl font-Arial text-center mb-12">
             Why Carolinas is Different?
           </h2>
+          <p className="text-xl font-Arial text-center mb-12 text-gray-500">Carolinas Dev stands out as a dynamic platform built to empower startups, small businesses, and global teams with end-to-end digital solutions. Unlike traditional agencies, it blends local insight with global expertise — offering tailored strategies, design, development, and team-building services under one roof. Focused on agility and scalability, Carolinas Dev helps young businesses move fast, stay lean, and grow sustainably without sacrificing quality. Its transparent processes, startup-friendly approach, and ability to connect clients with skilled global talent make it more than just a service provider — it’s a long-term growth partner committed to transforming ideas into impactful digital realitie</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto ">
             {features.map((feature, index) => (
               <div

@@ -44,7 +44,7 @@ const Talent = () => {
                          const fetchSolutionData = async () => {
                              try {
                                  // Fetch metadata from the API
-                                 const response = await fetch(`http://localhost:3000/api/solutions?pagination=false`, {
+                                 const response = await fetch(`http://localhost:3000/api/globalteamsubpages?pagination=false`, {
                                      method: 'GET',
                                      headers: {
                                          'Content-Type': 'application/json',
@@ -64,7 +64,7 @@ const Talent = () => {
                        
                                  if (metadataDocs && Array.isArray(metadataDocs)) {
                                      // Find the metadata with title "newone"
-                                     const newonePageData = metadataDocs.find(item => item.title === "Talent Acquisition");
+                                     const newonePageData = metadataDocs.find(item => item.titleone === "Talent Acquisition");
                        
                                      if (newonePageData) {
                                          // Set description, keywords, and title
@@ -133,7 +133,7 @@ const Talent = () => {
           }
       };
                          
-    fetchMetadata();
+    // fetchMetadata();
   }, []);
   const fetchImageUrl = async (imageId) => {
     const res = await fetch(`/api/media/${imageId}`); // Fetch image details from media collection
@@ -163,7 +163,7 @@ const Talent = () => {
 
 
 
-{data.map((data, index)=>(<div key={index}> <section className=" max-w-7xl py-4 justify-between w-ful mx-auto">
+{solutionPageData.map((data, index)=>(<div key={index}> <section className=" max-w-7xl py-4 justify-between w-ful mx-auto">
     <div className=" container  ">
           <div className=" max-w-12xl   ">
             <h1 className="md:text-4xl text-3xl font-bold text-center mb-4">

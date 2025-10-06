@@ -39,7 +39,7 @@ const WebDevelopment = () => {
                      const fetchMetadata = async () => {
                          try {
                              // Fetch metadata from the API
-                             const response = await fetch(`http://localhost:3000/api/solutions?pagination=false`, {
+                             const response = await fetch(`http://localhost:3000/api/smallbusinessessubpages?pagination=false`, {
                                  method: 'GET',
                                  headers: {
                                      'Content-Type': 'application/json',
@@ -59,7 +59,7 @@ const WebDevelopment = () => {
                    
                              if (metadataDocs && Array.isArray(metadataDocs)) {
                                  // Find the metadata with title "newone"
-                                 const newonePageData = metadataDocs.find(item => item.title === "Website Development");
+                                 const newonePageData = metadataDocs.find(item => item.titleone === "Website Development");
                    
                                  if (newonePageData) {
                                      // Set description, keywords, and title
@@ -175,7 +175,7 @@ const WebDevelopment = () => {
           transition={{ duration: 1 }}
         >
           {solutionPageData.map((data, index)=>(<div key={index} >{data.title}</div>))}
-          {/* Website Development */}
+           Website Development 
         </motion.h1>
         <motion.p
           className="mx-auto text-lg mb-8 max-w-2xl text-muted-foreground"
@@ -197,7 +197,7 @@ const WebDevelopment = () => {
 
         {/* Development at Carolinas Dev Section */}
         <br />
-        {data.map((data, index)=>(
+        {solutionPageData.map((data, index)=>(
           <div key={index}> 
           <motion.h2
           className="text-3xl md:text-4xl lg:text-4xl font-bold font-Arial tracking-tight leading-tight mb-4"
@@ -340,7 +340,7 @@ const WebDevelopment = () => {
         </motion.div> */}
       </motion.section>
 
-{data.map((data, index)=>(<> <section className="bg-[#4338CA] py-20">
+{solutionPageData.map((data, index)=>(<> <section className="bg-[#4338CA] py-20">
       <div className="max-w-3xl mx-auto px-4 text-center text-white">
         <h2 className="text-3xl font-bold mb-6">{data.ctatitle}</h2>
         <p className="mb-8 text-lg">

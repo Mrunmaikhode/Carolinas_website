@@ -39,7 +39,7 @@ const Talent = () => {
           const fetchSolutionData = async () => {
               try {
                   // Fetch metadata from the API
-                  const response = await fetch(`http://localhost:3000/api/solutions?pagination=false`, {
+                  const response = await fetch(`http://localhost:3000/api/globalteamsubpages?pagination=false`, {
                       method: 'GET',
                       headers: {
                           'Content-Type': 'application/json',
@@ -59,7 +59,7 @@ const Talent = () => {
         
                   if (metadataDocs && Array.isArray(metadataDocs)) {
                       // Find the metadata with title "newone"
-                      const newonePageData = metadataDocs.find(item => item.title === "HR And Administrative Support");
+                      const newonePageData = metadataDocs.find(item => item.titleone === "HR and Administrative Support");
         
                       if (newonePageData) {
                           // Set description, keywords, and title
@@ -128,7 +128,7 @@ const Talent = () => {
               }
           };
                             
-        fetchMetadata();
+        //fetchMetadata();
       }, []);
   return (
     <main className="min-h-screen bg-[#EEF3FF]">
@@ -152,7 +152,7 @@ const Talent = () => {
         </div> 
     </section>
 
-    {data.map((data, index)=>(<div key={index}> <section className=" max-w-7xl py-4 justify-between w-ful mx-auto">
+    {solutionPageData.map((data, index)=>(<div key={index}> <section className=" max-w-7xl py-4 justify-between w-ful mx-auto">
     <div className=" container  ">
           <div className=" max-w-12xl   ">
             <h1 className="mb-12 text-center md:text-4xl text-3xl font-bold">

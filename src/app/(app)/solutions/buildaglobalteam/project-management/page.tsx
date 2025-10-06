@@ -41,7 +41,7 @@ const Talent = () => {
                          const fetchSolutionData = async () => {
                              try {
                                  // Fetch metadata from the API
-                                 const response = await fetch(`http://localhost:3000/api/solutions?pagination=false`, {
+                                 const response = await fetch(`http://localhost:3000/api/globalteamsubpages?pagination=false`, {
                                      method: 'GET',
                                      headers: {
                                          'Content-Type': 'application/json',
@@ -60,15 +60,19 @@ const Talent = () => {
                                  const metadataDocs = data?.docs;
                        
                                  if (metadataDocs && Array.isArray(metadataDocs)) {
+                                  console.log('Metadata docs array:', metadataDocs);
                                      // Find the metadata with title "newone"
-                                     const newonePageData = metadataDocs.find(item => item.title === "Project Management Support");
-                       
+                                     const s = metadataDocs[0].titleone;
+                                    console.log("it is :" + metadataDocs[0].titleone + " This is s project management :" + s);
+                                     const newonePageData = metadataDocs.find(item => item.titleone === s);
+                       console.log('Matching page data:', newonePageData.titleone);
                                      if (newonePageData) {
                                          // Set description, keywords, and title
                                          console.log('Found matching data:', newonePageData);
                   
                                          setSolutionPageData([newonePageData]); // Update the state if required
                                      } else {
+                                      newonePageData = metadataDocs.titleone == "Project Management Support";
                                          console.log('No page data found with the title');
                                      }
                                  } else {
@@ -105,7 +109,7 @@ const Talent = () => {
     
               if (metadataDocs && Array.isArray(metadataDocs)) {
                   // Find the metadata with title "newone"
-                  const newoneMetadata = metadataDocs.find(item => item.title === "Project Management Support");
+                  const newoneMetadata = metadataDocs.find(item => item.titleone === "Project Management Support");
     
                   if (newoneMetadata) {
                       // Set description, keywords, and title
@@ -130,7 +134,7 @@ const Talent = () => {
           }
       };
                          
-    fetchMetadata();
+    //fetchMetadata();
   }, []);
 
   return (
@@ -157,7 +161,7 @@ const Talent = () => {
      
     </section>
 
-    {data.map((data, index)=>(<div key={index}> <section className=" max-w-7xl py-4 justify-between w-ful mx-auto">
+    {solutionPageData.map((data, index)=>(<div key={index}> <section className=" max-w-7xl py-4 justify-between w-ful mx-auto">
     <div className=" container  ">
           <div className=" max-w-12xl   ">
             <h1 className="md:text-4xl text-3xl font-bold text-center mb-4">
