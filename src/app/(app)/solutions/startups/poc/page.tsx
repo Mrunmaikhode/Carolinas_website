@@ -299,15 +299,11 @@ export default function Home() {
                 >
                   <Card className="transition-transform duration-200 group-hover:scale-105">
                     <CardContent className="flex flex-col items-center p-6 text-center md:h-[15rem] h-[17rem]">
-                      <motion.div 
-                        className="mb-4 rounded-full"
-                        whileHover={{ rotate: 360 }}
-                        transition={{ duration: 0.5 }}
-                      >
+                      <div className="mb-4 rounded-full">
                         <div className="">
                           <ImageDisplay2 imageId={feature.image?.id}/>
                         </div>
-                      </motion.div>
+                      </div>
                       <motion.h3 
                         className="mb-2 text-xl font-semibold"
                         initial={{ opacity: 0 }}
